@@ -8,6 +8,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.example.componentkit.ui.theme.AppTheme
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 
 @Composable
 fun KitSearchBar(
@@ -23,6 +28,11 @@ fun KitSearchBar(
         singleLine = true,
         shape = MaterialTheme.shapes.small,
         trailingIcon = {
+            AnimatedVisibility(visible = value.isNotEmpty()) {
+                IconButton(onClick = { onValueChange("") }) {
+                    Icon(Icons.Filled.Close, contentDescription = "Clear")
+                }
+            }
         },
         modifier = modifier.fillMaxWidth()
     )
