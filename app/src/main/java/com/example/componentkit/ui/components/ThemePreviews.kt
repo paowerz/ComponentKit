@@ -1,0 +1,55 @@
+package com.example.componentkit.ui.components
+
+import android.content.res.Configuration
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.example.componentkit.ui.theme.AppTheme
+
+@Preview(name = "Light", showBackground = true)
+@Preview(name = "Dark", uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+annotation class ThemePreviews
+
+@ThemePreviews
+@Composable
+private fun KitButtonPreview() {
+    AppTheme(dynamicColor = false) {
+        Surface {
+            Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                KitButton("Filled", onClick = {})
+                KitButton("Tonal", onClick = {}, style = KitButtonStyle.Tonal)
+                KitButton("Outlined", onClick = {}, style = KitButtonStyle.Outlined)
+            }
+        }
+    }
+}
+
+@ThemePreviews
+@Composable
+private fun KitTextFieldPreview() {
+    AppTheme(dynamicColor = false) {
+        Surface {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                KitTextField(value = "Juan", onValueChange = {}, label = "Your name")
+                KitTextField(
+                    value = "Juan",
+                    onValueChange = {},
+                    label = "Your name",
+                    errorMessage = "Maximum 20 characters"
+                )
+            }
+        }
+    }
+}
+
+// TODO (your turn): write @ThemePreviews functions for
+//   - StatusChip: all three statuses in a Row
+//   - KitCard: one collapsed, one expanded
+// Follow the KitTextFieldPreview pattern above: fixed values, empty lambdas,
+// wrapped in AppTheme(dynamicColor = false) { Surface { ... } }
